@@ -1,6 +1,7 @@
 ﻿namespace LibraryManagement.API.Services
 {
     using LibraryManagement.API.DTOs;
+    using LibraryManagement.API.Helper;
     using LibraryManagement.Data.Entities;
     using LibraryManagement.Data.Repositories;
   
@@ -16,8 +17,9 @@
             _repository = new MemberRepository();
         }
 
-        public void RegisterMember(MemberDTO dto)
+        public void RegisterMember(CreateMemberDTO dto)
         {
+            MemeberValidationHelper.IsValid(dto);
             var member = new Member
             {
                 Name = dto.Name,

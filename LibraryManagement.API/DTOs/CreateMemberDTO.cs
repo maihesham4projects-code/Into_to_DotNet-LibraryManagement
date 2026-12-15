@@ -1,6 +1,6 @@
 ﻿namespace LibraryManagement.API.DTOs
 {
-    public class MemberDTO
+    public class CreateMemberDTO
     {
         public int Id { get; set; }
         public string Name { get; set; }

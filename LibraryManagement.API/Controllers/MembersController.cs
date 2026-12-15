@@ -16,12 +16,16 @@ namespace LibraryManagement.API.Controllers
         }
 
         [HttpPost]
-        public IActionResult Register(MemberDTO dto)
+        public IActionResult Register(CreateMemberDTO dto)
         {
             try
             {
                 _memberService.RegisterMember(dto);
                 return Ok("Member registered successfully.");
+            }
+            catch (ArgumentException ex)
+            {
+                return BadRequest(ex.Message);
             }
             catch (Exception ex)
             {
